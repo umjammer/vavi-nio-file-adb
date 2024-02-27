@@ -43,12 +43,18 @@ System.err.println(new String(is.readAllBytes()));
         }
 System.err.println("\n# ls -l /");
         for (RemoteFile f : device.list("/")) {
-            System.err.printf("%s %8d %s %s%n", PosixFilePermissions.toString(f.permissions()), f.getSize(), LocalDateTime.ofInstant(Instant.ofEpochSecond(f.getLastModified()), ZoneId.systemDefault()), f.getName());
+            System.err.printf("%c%s %06o %8d %s %s%n", lsChar(f), PosixFilePermissions.toString(f.permissions()), f.getMode(), f.getSize(), LocalDateTime.ofInstant(Instant.ofEpochSecond(f.getLastModified()), ZoneId.systemDefault()), f.getName());
         }
 System.err.println("\n# ls -l /sdcard");
         for (RemoteFile f : device.list("/sdcard")) {
-            System.err.printf("%s %8d %s %s%n", PosixFilePermissions.toString(f.permissions()), f.getSize(), LocalDateTime.ofInstant(Instant.ofEpochSecond(f.getLastModified()), ZoneId.systemDefault()), f.getName());
+            System.err.printf("%c%s %06o %8d %s %s%n", lsChar(f), PosixFilePermissions.toString(f.permissions()), f.getMode(), f.getSize(), LocalDateTime.ofInstant(Instant.ofEpochSecond(f.getLastModified()), ZoneId.systemDefault()), f.getName());
         }
+    }
+
+    static char lsChar(RemoteFile f) {
+        if (f.isDirectory()) return 'd';
+        if (f.isSymbolicLink()) return 'l';
+        return '-';
     }
 }
 

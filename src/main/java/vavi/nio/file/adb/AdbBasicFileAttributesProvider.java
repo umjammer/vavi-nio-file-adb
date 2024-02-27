@@ -13,7 +13,6 @@ import java.nio.file.attribute.GroupPrincipal;
 import java.nio.file.attribute.PosixFileAttributes;
 import java.nio.file.attribute.PosixFilePermission;
 import java.nio.file.attribute.UserPrincipal;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -57,7 +56,7 @@ public final class AdbBasicFileAttributesProvider extends BasicFileAttributesPro
      */
     @Override
     public boolean isRegularFile() {
-        return !entry.isDirectory();
+        return entry.isRegularFile();
     }
 
     /**
@@ -66,6 +65,11 @@ public final class AdbBasicFileAttributesProvider extends BasicFileAttributesPro
     @Override
     public boolean isDirectory() {
         return entry.isDirectory();
+    }
+
+    @Override
+    public boolean isSymbolicLink() {
+        return entry.isSymbolicLink();
     }
 
     /**
