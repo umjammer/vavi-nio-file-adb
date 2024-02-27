@@ -8,7 +8,8 @@
   <version>0.0.1</version>
 
   <properties>
-    <vavi-apps-fuse.version>0.1.8</vavi-apps-fuse.version>
+    <vavi-nio-file-fuse.groupId>com.github.umjammer</vavi-nio-file-fuse.groupId> <!-- vavi / com.github.umjammer -->
+    <vavi-nio-file-fuse.version>0.0.16</vavi-nio-file-fuse.version>
   </properties>
 
   <build>
@@ -16,7 +17,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
-        <version>3.10.1</version>
+        <version>3.11.0</version>
         <configuration>
           <release>17</release>
         </configuration>
@@ -24,7 +25,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.0.0-M7</version>
+        <version>3.2.2</version>
         <configuration>
           <argLine>
             -Djava.util.logging.config.file=${project.build.testOutputDirectory}/logging.properties
@@ -47,7 +48,7 @@
       <dependency>
         <groupId>org.junit</groupId>
         <artifactId>junit-bom</artifactId>
-        <version>5.9.3</version>
+        <version>5.10.1</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -58,19 +59,19 @@
     <dependency>
       <groupId>com.github.umjammer</groupId>
       <artifactId>vavi-commons</artifactId>
-      <version>1.1.9</version>
+      <version>1.1.10</version>
     </dependency>
 
     <dependency>
-      <groupId>com.github.umjammer</groupId> <!-- se.vidstige -->
+      <groupId>com.github.umjammer</groupId> <!-- se.vidstige / com.github.umjammer -->
       <artifactId>jadb</artifactId>
-      <version>1.2.3v</version>
+      <version>1.2.4v</version>
     </dependency>
 
     <dependency>
       <groupId>com.github.umjammer</groupId>
-      <artifactId>java7-fs-base</artifactId>
-      <version>0.0.13v</version>
+      <artifactId>vavi-nio-file-base</artifactId>
+      <version>0.0.14v</version>
     </dependency>
 
     <dependency>
@@ -95,17 +96,50 @@
     </dependency>
 
     <dependency>
-      <groupId>com.github.umjammer.vavi-apps-fuse</groupId>
-      <artifactId>vavi-net-fuse</artifactId>
-      <version>${vavi-apps-fuse.version}</version>
+      <groupId>${vavi-nio-file-fuse.groupId}</groupId>
+      <artifactId>vavi-nio-file-fuse</artifactId>
+      <version>${vavi-nio-file-fuse.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.github.umjammer.vavi-apps-fuse</groupId>
-      <artifactId>vavi-net-fuse</artifactId>
-      <version>${vavi-apps-fuse.version}</version>
+      <groupId>${vavi-nio-file-fuse.groupId}</groupId>
+      <artifactId>vavi-nio-file-fuse</artifactId>
+      <version>${vavi-nio-file-fuse.version}</version>
       <type>test-jar</type>
       <scope>test</scope>
     </dependency>
   </dependencies>
+
+  <profiles>
+    <profile>
+      <!-- mvn -P run antrun:run -DmountPoint='DmountPoint' -->
+      <id>run</id>
+      <build>
+        <plugins>
+          <plugin>
+            <!-- GOOD: fork: OK, test jars: OK, user args, default args: OK -->
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-antrun-plugin</artifactId>
+            <version>3.1.0</version>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <target>
+                <java classname="vavi.nio.file.adb.Main4" fork="true">
+                  <classpath>
+                    <path refid="maven.compile.classpath"/>
+                    <path refid="maven.test.classpath"/>
+                  </classpath>
+                  <jvmarg value="-Djava.util.logging.config.file=${project.build.testOutputDirectory}/logging.properties" />
+                  <jvmarg value="-Djna.library.path=/usr/local/lib" />
+                  <arg value="${mountPoint}" />
+                </java>
+              </target>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
