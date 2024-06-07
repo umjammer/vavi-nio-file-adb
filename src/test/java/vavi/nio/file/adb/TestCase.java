@@ -20,14 +20,14 @@ import se.vidstige.jadb.RemoteFile;
 
 
 /**
- * Test1
+ * TestCase
  *
  * 🍎🍎🍎 you need to {@code "adb start-server"} before running. 🍎🍎🍎
  *
  * @author <a href="mailto:umjammer@gmail.com">Naohide Sano</a> (umjammer)
  * @version 0.00 2023/07/18 umjammer initial version <br>
  */
-class Test1 {
+class TestCase {
 
     /**
      * you need to {@code "adb start-server"} before running.
@@ -57,5 +57,3 @@ System.err.println("\n# ls -l /sdcard");
         return '-';
     }
 }
-
-/* */
