@@ -1,6 +1,6 @@
 [![Release](https://jitpack.io/v/umjammer/vavi-nio-file-adb.svg)](https://jitpack.io/#umjammer/vavi-nio-file-adb)
 [![Java CI](https://github.com/umjammer/vavi-nio-file-adb/actions/workflows/maven.yml/badge.svg)](https://github.com/umjammer/vavi-nio-file-adb/actions/workflows/maven.yml)
-[![CodeQL](https://github.com/umjammer/vavi-nio-file-adb/actions/workflows/codeql.yml/badge.svg)](https://github.com/umjammer/vavi-nio-file-adb/actions/workflows/codeql-analysis.yml)
+[![CodeQL](https://github.com/umjammer/vavi-nio-file-adb/actions/workflows/codeql.yml/badge.svg)](https://github.com/umjammer/vavi-nio-file-adb/actions/workflows/codeql.yml)
 ![Java](https://img.shields.io/badge/Java-17-b07219)
 
 # vavi-nio-file-adb
@@ -54,4 +54,4 @@ mount the android world!
  * sdcard image ~~is qcow2~~
    * ~~[libvirt](https://libvirt.org/) ... too much? needs server?~~ → [vavi-nio-file-qcow](https://github.com/umjammer/vavi-nio-file-qcow)
    * fat32?
-     * other storages are yaffs  
+     * other storages are yaffs (Yet Another Flash File System)
