@@ -37,7 +37,7 @@ import se.vidstige.jadb.RemoteFile;
  */
 public final class AdbFileSystemDriver extends DoubleCachedFileSystemDriver<RemoteFile> {
 
-    private JadbDevice fileSystem;
+    private final JadbDevice fileSystem;
 
     public AdbFileSystemDriver(FileStore fileStore,
                                FileSystemFactoryProvider provider,
@@ -98,7 +98,7 @@ public final class AdbFileSystemDriver extends DoubleCachedFileSystemDriver<Remo
 
     @Override
     protected boolean hasChildren(RemoteFile dirEntry, Path dir) throws IOException {
-        return getDirectoryEntries(dirEntry, dir).size() > 0;
+        return !getDirectoryEntries(dirEntry, dir).isEmpty();
     }
 
     @Override

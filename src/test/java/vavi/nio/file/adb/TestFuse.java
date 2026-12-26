@@ -21,7 +21,7 @@ import vavi.net.fuse.Fuse;
 
 
 /**
- * Main4. (fuse)
+ * TestFuse.
  *
  * 🍎🍎🍎 you need to {@code "adb start-server"} before running. 🍎🍎🍎
  *
@@ -29,7 +29,7 @@ import vavi.net.fuse.Fuse;
  * @version 0.00 2023/07/19 umjammer initial version <br>
  */
 @DisabledIfEnvironmentVariable(named = "GITHUB_WORKFLOW", matches = ".*")
-public class Main4 {
+public class TestFuse {
 
     static String mountPoint;
     static FileSystem fs;
@@ -37,8 +37,6 @@ public class Main4 {
 
     @BeforeEach
     public void before() throws Exception {
-        System.setProperty("vavi.util.logging.VaviFormatter.extraClassMethod", "co\\.paralleluniverse\\.fuse\\.LoggedFuseFilesystem#log");
-
         mountPoint = System.getenv("TEST4_MOUNT_POINT");
 
         URI uri = URI.create("adb:///");
@@ -95,5 +93,3 @@ public class Main4 {
         Fuse.getFuse().mount(fs, args[0], options);
     }
 }
-
-/* */
